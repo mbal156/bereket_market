@@ -14,7 +14,9 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    private final String SECRET_KEY = "buçokuzunveguvenlibirsecrettokenkeyolmalıdır123456"; // en az 32 karakter
+    @Value("${jwt.secret}")
+    private String SECRET_KEY;
+    
     private final long EXPIRATION = 1000 * 60 * 60; // 1 saat
 
     private Key getSigningKey() {
